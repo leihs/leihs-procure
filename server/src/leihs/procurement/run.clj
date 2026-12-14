@@ -5,6 +5,7 @@
    [clojure.pprint :refer [pprint]]
    [clojure.tools.cli :as cli :refer [parse-opts]]
    [clojure.tools.logging :as logging]
+   [leihs.core.cli :refer [mask-secrets]]
    [leihs.core.db :as db]
    [leihs.core.http-server :as http-server]
    [leihs.core.json-protocol]
@@ -24,7 +25,7 @@
 (defn run [options]
   (catcher/snatch
    {:return-fn (shutdown/run-return-fn options)}
-   (logging/info "Invoking run with options: " options)
+   (logging/info "Invoking run with options: " (mask-secrets options))
    (shutdown/init options)
    (graphql/init)
    (let [status (status/init)]
@@ -64,6 +65,6 @@
                           flatten (into []))
         options (merge gopts options)]
     (cond
-      (:help options) (println (main-usage summary {:args args :options options}))
+      (:help options) (println (main-usage summary {:args args :options (mask-secrets options)}))
       :else (run options))))
 
