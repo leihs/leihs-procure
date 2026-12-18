@@ -3,6 +3,7 @@
                      [string :refer [lower-case upper-case]])
             [honey.sql :refer [format] :rename {format sql-format}]
             [honey.sql.helpers :as sql]
+            [leihs.core.time-zone :as tz]
             [leihs.procurement.authorization :as authorization]
             (leihs.procurement.permissions [request-fields :as request-fields-perms]
                                            [request-helpers :as request-perms] [user :as user-perms])
@@ -49,7 +50,7 @@
        (into {})))
 
 (defn states-conds-map
-  [advanced-user?]
+  [advanced-user? today]
   (let [approved-not-set [:= :procurement_requests.approved_quantity nil]
         approved-greater-equal-than-requested
         [:>= :procurement_requests.approved_quantity
@@ -65,33 +66,33 @@
      {:NEW (if advanced-user?
              approved-not-set
              [:or
-              [:and [:< :procurement_budget_periods.end_date :current_date]
+              [:and [:< :procurement_budget_periods.end_date today]
                approved-not-set]
-              [:< :current_date
+              [:< today
                :procurement_budget_periods.inspection_start_date]]),
       :APPROVED (if advanced-user?
                   approved-greater-equal-than-requested
-                  [:and [:< :procurement_budget_periods.end_date :current_date]
+                  [:and [:< :procurement_budget_periods.end_date today]
                    approved-greater-equal-than-requested]),
       :PARTIALLY_APPROVED (if advanced-user?
                             approved-smaller-than-requested
                             [:and
                              [:< :procurement_budget_periods.end_date
-                              :current_date] approved-smaller-than-requested]),
+                              today] approved-smaller-than-requested]),
       :DENIED (if advanced-user?
                 approved-zero
-                [:and [:< :procurement_budget_periods.end_date :current_date]
+                [:and [:< :procurement_budget_periods.end_date today]
                  approved-zero])}
       (not advanced-user?)
       (assoc :IN_APPROVAL
              [:and
-              [:>= :current_date :procurement_budget_periods.inspection_start_date]
-              [:< :current_date :procurement_budget_periods.end_date]]))))
+              [:>= today :procurement_budget_periods.inspection_start_date]
+              [:< today :procurement_budget_periods.end_date]]))))
 
 (defn get-where-conds-for-states
-  [states advanced-user?]
+  [states advanced-user? today]
   (reduce (fn [or-conds state]
-            (let [sc-map (states-conds-map advanced-user?)]
+            (let [sc-map (states-conds-map advanced-user? today)]
               (->> sc-map
                    state
                    (conj or-conds))))
@@ -105,8 +106,8 @@
       lower-case))
 
 (defn state-sql
-  [advanced-user?]
-  (let [s-map (states-conds-map advanced-user?)
+  [advanced-user? today]
+  (let [s-map (states-conds-map advanced-user? today)
         map (->> s-map
                  keys
                  (map name)
@@ -130,9 +131,9 @@
         (sql/order-by [[:raw conc]] :procurement_requests.id))))
 
 (defn requests-base-query-with-state
-  [advanced-user?]
+  [advanced-user? today]
   (-> requests-base-query
-      (sql/select [(state-sql advanced-user?) :state])
+      (sql/select [(state-sql advanced-user? today) :state])
       (sql/join :procurement_budget_periods
                 [:= :procurement_budget_periods.id
                  :procurement_requests.budget_period_id])))
@@ -242,17 +243,15 @@
 (defn get-request-by-id-sqlmap
   [tx auth-entity id]
   (let [advanced-user? (user-perms/advanced? tx auth-entity)]
-    (-> advanced-user?
-        requests-base-query-with-state
+    (-> (requests-base-query-with-state advanced-user? (tz/today tx))
         (sql/where [:= :procurement_requests.id id]))))
 
 (defn get-request-by-id
   [tx auth-entity id]
-  (->> id
-       (get-request-by-id-sqlmap tx auth-entity)
-       request-helpers/join-and-nest-associated-resources
-       sql-format
-       (query-request tx auth-entity)))
+  (-> (get-request-by-id-sqlmap tx auth-entity id)
+      (request-helpers/join-and-nest-associated-resources (tz/today tx))
+      sql-format
+      (->> (query-request tx auth-entity))))
 
 (defn- consider-default
   [attr p-spec]
@@ -288,11 +287,11 @@
 (defn get-last-created-request
   [tx auth-entity insert-result]
   (let [advanced-user? (user-perms/advanced? tx auth-entity)
-        query (-> advanced-user?
-                  requests-base-query-with-state
+        today (tz/today tx)
+        query (-> (requests-base-query-with-state advanced-user? today)
                   ; NOTE: reselect because of:
                   ; ERROR: SELECT DISTINCT ON expressions must match initial ORDER BY expressions
-                  (sql/select :procurement_requests.* [(state-sql advanced-user?) :state])
+                  (sql/select :procurement_requests.* [(state-sql advanced-user? today) :state])
                   (sql/where [:= :procurement_requests.id (:id (first insert-result))])
                   (sql/limit 1)
                   sql-format)]

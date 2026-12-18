@@ -2,6 +2,7 @@
   (:require (clojure [set] [string])
             [honey.sql :refer [format] :rename {format sql-format}]
             [honey.sql.helpers :as sql]
+            [leihs.core.time-zone :as tz]
             (leihs.procurement.permissions [request-helpers :as request-perms]
                                            [requests :as requests-perms] [user :as user-perms])
             [leihs.procurement.resources.request :as request]
@@ -60,8 +61,9 @@
         tx (:tx rrequest)
         advanced-user? (user-perms/advanced? tx
                                              (:authenticated-entity rrequest))
-        start-sqlmap (-> (request/requests-base-query-with-state advanced-user?)
-                         request-helpers/join-and-nest-associated-resources)]
+        today (tz/today tx)
+        start-sqlmap (-> (request/requests-base-query-with-state advanced-user? today)
+                         (request-helpers/join-and-nest-associated-resources today))]
     (cond-> start-sqlmap
       id (sql/where [:= :procurement_requests.id id])
       ; short_id (sql/where [:in :procurement_requests.short_id short_id])
@@ -78,7 +80,7 @@
       inspector-priority (-> (sql/where [:in :procurement_requests.inspector_priority inspector-priority])
                              (sqlp/merge-where-false-if-empty inspector-priority))
       state (-> (sql/where
-                 (request/get-where-conds-for-states state advanced-user?))
+                 (request/get-where-conds-for-states state advanced-user? today))
                 (sqlp/merge-where-false-if-empty state))
       order-status (-> (sql/where [:in :procurement_requests.order_status
                                    (create-order-status-enum-entries order-status)])

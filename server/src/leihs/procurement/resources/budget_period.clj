@@ -2,6 +2,7 @@
   (:require
    [honey.sql :refer [format] :rename {format sql-format}]
    [honey.sql.helpers :as sql]
+   [leihs.core.time-zone :as tz]
    [leihs.procurement.utils.helpers :refer [to-uuid]]
    [leihs.procurement.utils.sql :as sqlp]
    [next.jdbc :as jdbc]
@@ -43,7 +44,7 @@
                                  (:inspection_start_date <>)
                                  (sql-format-date <>)
                                  [:cast <> :date]
-                                 [:< :current_date <>]) :result])
+                                 [:< (tz/today tx) <>]) :result])
                   sql-format)]
     (:result (->> query
                   (jdbc/execute-one! tx)))))
@@ -60,8 +61,8 @@
                    [:cast <> :date])
         query (-> (sql/select
                    [[:and
-                     [:>= :current_date inspection-start-date]
-                     [:< :current_date end-date]] :result])
+                     [:>= (tz/today tx) inspection-start-date]
+                     [:< (tz/today tx) end-date]] :result])
                   sql-format)]
     (:result (jdbc/execute-one! tx query))))
 
@@ -71,7 +72,7 @@
                                                     (:end_date <>)
                                                     (sql-format-date <>)
                                                     [:cast <> :date]
-                                                    [:> :current_date <>]) :result])
+                                                    [:> (tz/today tx) <>]) :result])
                                      sql-format))))
 
 (defn can-delete?

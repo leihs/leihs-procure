@@ -46,11 +46,11 @@
               :procurement_organizations.parent_id])))
 
 (defn join-and-nest-budget-periods
-  [sqlmap]
+  [sqlmap today]
   (-> sqlmap
       (sqlp/select-nest :procurement_budget_periods_2 :budget_period)
       (sql/join
-       [(-> (sql/select :* [[:> :current_date :end_date] :is_past])
+       [(-> (sql/select :* [[:> today :end_date] :is_past])
             (sql/from :procurement_budget_periods))
         :procurement_budget_periods_2]
        [:= :procurement_budget_periods_2.id
@@ -81,9 +81,9 @@
                       :user))
 
 (defn join-and-nest-associated-resources
-  [sqlmap]
+  [sqlmap today]
   (-> sqlmap
-      join-and-nest-budget-periods
+      (join-and-nest-budget-periods today)
       join-and-nest-categories
       join-and-nest-models
       join-and-nest-organizations

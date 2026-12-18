@@ -2,6 +2,7 @@
   (:require
    [honey.sql :refer [format] :rename {format sql-format}]
    [honey.sql.helpers :as sql]
+   [leihs.core.time-zone :as tz]
    [leihs.procurement.resources.budget-period :as budget-period]
    [leihs.procurement.utils.helpers :refer [convert-dates]]
    [next.jdbc :as jdbc]
@@ -18,14 +19,14 @@
       (sql/order-by [:end_date :desc])))
 
 (defn budget-periods-query
-  [args]
+  [args today]
   (let [ids (:id args)
         result (cond-> budget-periods-base-query
                  ids (sql/where [:in :procurement_budget_periods.id ids])
                  (-> args
                      :whereRequestsCanBeMovedTo
                      empty?
-                     not) (sql/where [:< :current_date :procurement_budget_periods.end_date]))]
+                     not) (sql/where [:< today :procurement_budget_periods.end_date]))]
     result))
 
 (defn get-budget-periods
@@ -37,11 +38,12 @@
   ([context args _]
    (if (= (:id args) [])
      []
-     (map convert-dates (jdbc/execute! (-> context
-                                           :request
-                                           :tx) (-> args
-                                                    budget-periods-query
-                                                    sql-format))))))
+     (let [tx (-> context :request :tx)]
+       (->> (-> args
+                (budget-periods-query (tz/today tx))
+                sql-format)
+            (jdbc/execute! tx)
+            (map convert-dates))))))
 
 (defn delete-budget-periods-not-in!
   [tx ids]
