@@ -1,11 +1,14 @@
 (ns leihs.procurement.backend.html
   (:require
-   [ring.util.response :refer [resource-response content-type status]]))
+   [clojure.java.io :as io]
+   [ring.util.response :refer [content-type response status]]))
 
 (defn index-html-response
   []
   (-> "public/procure/client/index.html"
-      resource-response
+      io/resource
+      slurp
+      response
       (content-type "text/html")))
 
 (defn not-found-handler

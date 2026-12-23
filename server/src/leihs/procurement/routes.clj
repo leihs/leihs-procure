@@ -10,6 +10,7 @@
    [leihs.core.db :as db]
    [leihs.core.graphql :as core-graphql]
    [leihs.core.http-cache-buster2 :as cache-buster :refer [wrap-resource]]
+   [leihs.core.instance-banner :as instance-banner]
    [leihs.core.locale :as locale]
    [leihs.core.routes :as core-routes]
    [leihs.core.routing.back :as core-routing]
@@ -134,6 +135,7 @@
       wrap-authenticate
       session/wrap-authenticate
       wrap-cookies
+      instance-banner/wrap
       settings/wrap
       (status/wrap (path :status))
       db/wrap-tx
