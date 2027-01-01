@@ -15,7 +15,9 @@
     "confirm_move_category": "Move to another category?",
     "confirm_delete": "Delete Request?",
     "give_reason_when_partially_accepting_or_denying": "When rejecting or partially rejecting you need to provide an inspection comment",
-    "link_to_request": "Link to request"
+    "link_to_request": "Link to request",
+    "title": "Request",
+    "insert_prepared_text": "Insert prepared text"
   },
   "multiselect": {
     "select_all": "Select all",
@@ -104,7 +106,7 @@
     "price_help": "incl. value-added tax",
     "requested_quantity": "Amount requested",
     "approved_quantity": "Amount accepted",
-    "order_quantity": "Order amount ",
+    "order_quantity": "Order amount",
     "price_total": "Total Price",
     "price_total_help": "incl. value-added tax",
     "inspection_comment": "Inspector's Comment",
@@ -122,7 +124,9 @@
     "model": "Model",
     "organization": "Organisation",
     "category": "Category",
-    "price_currency": "Currency"
+    "price_currency": "Currency",
+    "price_integer_hint": "Please enter whole numbers only",
+    "select_attachments": "Select attachments"
   },
   "accounting_type_investment": "Investments",
   "accounting_type_aquisition": "Procurement",
@@ -190,7 +194,27 @@
         "cost_center": "Cost Center",
         "general_ledger_account": "G/L Account II (IR)",
         "procurement_account": "Procurement Account (ER)"
-      }
+      },
+      "select_category_image": "Upload new Picture",
+      "add_main_category": "Add new main category"
+    },
+    "budget_periods": {
+      "title": "Budget Periods",
+      "name": "Name",
+      "inspection_start_date": "Start of inspection phase",
+      "end_date": "End of budget period",
+      "total_requests": "Total of requests",
+      "total_new_requests": "Total of all requests with status \"New\"",
+      "total_approved_requests": "Total of all (partially and fully) accepted requests",
+      "add_budget_period": "Create new budget period"
+    },
+    "orgs": {
+      "title": "Organisations of the requesters"
+    },
+    "settings": {
+      "title": "Settings",
+      "contact_url": "Contact URL",
+      "inspection_comments": "Prepared texts for inspection comments"
     }
   },
   "ui": {
@@ -219,5 +243,26 @@
     "msg_unauthorized_2c": " and maybe log in.",
     "msg_error_ofcode_1": "Sorry, there was an error of type ",
     "msg_error_ofcode_2": "."
+  },
+  "request_new": {
+    "title": "Create request",
+    "please_select": "Please select",
+    "requesting_phase_until": "Requesting Phase until",
+    "inspection_phase_until": "Inspection Phase until",
+    "category_and_template": "Category & template",
+    "no_template": "No template",
+    "create_without_template": "Create without template",
+    "create_success": "Request successfully created"
+  },
+  "spreadsheet_export": {
+    "main_category": "Main Category",
+    "subcategory": "Sub-Category",
+    "requester": "Requester",
+    "department": "Department",
+    "price": "Price incl. value-added tax",
+    "total_price": "Total incl. value-added tax",
+    "general_ledger_account": "G/L Account",
+    "procurement_account": "Procurement Account",
+    "link": "Link"
   }
 }

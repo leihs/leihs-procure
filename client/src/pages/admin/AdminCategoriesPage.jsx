@@ -349,7 +349,7 @@ class CategoryCard extends React.Component {
                         )}
                         <InputFileUpload
                           multiple={false}
-                          label="Neues Kategoriebild auswählen"
+                          label={t('admin.categories.select_category_image')}
                           {...formPropsFor('new_image_url')}
                         />
                       </Col>
@@ -565,7 +565,9 @@ const TableOfContents = ({ categories, baseUrl, withSubcats = false }) => (
         )}
       >
         <Icon.PlusCircle color="success" size="2x" />
-        <span className="sr-only">Neue Hauptkategorie hinzufügen</span>
+        <span className="sr-only">
+          {t('admin.categories.add_main_category')}
+        </span>
       </NavLink>
     </li>
   </ul>

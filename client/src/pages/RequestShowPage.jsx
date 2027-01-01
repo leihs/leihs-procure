@@ -1,6 +1,7 @@
 import React from 'react'
 // import f from 'lodash'
 
+import t from '../locale/translate'
 import RequestEdit from '../containers/RequestEdit'
 import { useParams } from 'react-router-dom'
 
@@ -11,7 +12,7 @@ const RequestShowPage = () => {
   return (
     <div className="p-3" style={{ maxWidth: '100rem', margin: '0 auto' }}>
       <h1>
-        Antrag{' '}
+        {t('request.title')}{' '}
         {/* <IdentifierDecorator id={match.params.id} className="text-muted" /> */}
       </h1>
       {/* <RequestEdit requestShortId={match.params.id} withHeader /> */}

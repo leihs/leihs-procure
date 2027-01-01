@@ -122,7 +122,7 @@ class InputFileUpload extends React.Component {
         className,
         inputProps,
         multiple,
-        label = 'Anhänge auswählen',
+        label = t('request_form_field.select_attachments'),
         ...props
       }
     } = this

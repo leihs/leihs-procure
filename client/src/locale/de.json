@@ -15,7 +15,9 @@
     "confirm_move_category": "In andere Kategorie verschieben?",
     "confirm_delete": "Antrag löschen?",
     "give_reason_when_partially_accepting_or_denying": "Bei Ablehnung oder Teilbewilligung muss ein Inspektionskommentar vorhanden sein",
-    "link_to_request": "Link zum Antrag"
+    "link_to_request": "Link zum Antrag",
+    "title": "Antrag",
+    "insert_prepared_text": "Textvorlage einfügen"
   },
   "multiselect": {
     "select_all": "Alle auswählen",
@@ -122,7 +124,9 @@
     "model": "Model",
     "organization": "Organisation",
     "category": "Kategorie",
-    "price_currency": "Preis Währung"
+    "price_currency": "Preis Währung",
+    "price_integer_hint": "Bitte nur ganze Zahlen eingeben",
+    "select_attachments": "Anhänge auswählen"
   },
   "accounting_type_investment": "Investition",
   "accounting_type_aquisition": "Beschaffung",
@@ -190,7 +194,27 @@
         "cost_center": "Kostenstelle",
         "general_ledger_account": "Sachkonto ⅠI (IR)",
         "procurement_account": "Sachkonto I (ER)"
-      }
+      },
+      "select_category_image": "Neues Kategoriebild auswählen",
+      "add_main_category": "Neue Hauptkategorie hinzufügen"
+    },
+    "budget_periods": {
+      "title": "Budgetperioden",
+      "name": "Name",
+      "inspection_start_date": "Startdatum der Prüfphase",
+      "end_date": "Enddatum der Budgetperiode",
+      "total_requests": "Total Anträge",
+      "total_new_requests": "Total aller Anträge mit Status \"Neu\"",
+      "total_approved_requests": "Total aller (teilweise und vollständig) angenommenen Anträge",
+      "add_budget_period": "Neue Budgetperiode erstellen"
+    },
+    "orgs": {
+      "title": "Organisationen der Antragsteller"
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "contact_url": "Kontakt-URL",
+      "inspection_comments": "Textvorlagen für Prüfkommentare"
     }
   },
   "ui": {
@@ -219,5 +243,26 @@
     "msg_unauthorized_2c": " anzumelden.",
     "msg_error_ofcode_1": "Entschuldigung, es ist ein Fehler vom Typ ",
     "msg_error_ofcode_2": " aufgetreten."
+  },
+  "request_new": {
+    "title": "Antrag erstellen",
+    "please_select": "Bitte wählen",
+    "requesting_phase_until": "Antragsphase bis",
+    "inspection_phase_until": "Prüfungsphase bis",
+    "category_and_template": "Kategorie & Vorlage",
+    "no_template": "Keine Vorlage",
+    "create_without_template": "Ohne Vorlage erstellen",
+    "create_success": "Antrag wurde erfolgreich erstellt"
+  },
+  "spreadsheet_export": {
+    "main_category": "Hauptkategorie",
+    "subcategory": "Subkategorie",
+    "requester": "Antragsteller/in",
+    "department": "Departement",
+    "price": "Preis inkl. MwSt",
+    "total_price": "Total inkl. MwSt",
+    "general_ledger_account": "Sachkonto",
+    "procurement_account": "Beschaffungskonto",
+    "link": "Link"
   }
 }

@@ -188,7 +188,7 @@ describe('SpreadsheetExporter', () => {
       'ods',
       'csv'
     ])
-    expect(api.table.headers[0]).toBe('Nummer')
+    expect(api.table.headers[0]).toBe('request_short_id')
     expect(api.table.rows[0][0]).toBe('#42')
 
     const xlsxFmt = api.exportFormats.find((f) => f.type === 'xlsx')
